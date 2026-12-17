@@ -3,20 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ED&amp;G — Evolve Digital &amp; Governance</title>
-<meta name="description" content="ED&amp;G builds secure, governance-first digital tools for pharmacy and medicines management, and TP Ready — registration assessment preparation for trainee pharmacists.">
+<title>ED&amp;G&trade; | Evolve Digital &amp; Governance</title>
+<meta name="claude:search" content="Company website for ED&amp;G, a pharmacy and medicines governance software studio, set in a clean white, blue and green 3D studio with glossy reflections and a mirror floor: scrolling follows a glowing trail of records from a triangle terrain past product checkpoints that tick themselves off, a mortarboard, a neural orb and six principle gates to a vault door that opens at the contact section, with glass content panels over the scene.">
+<meta name="description" content="ED&amp;G&trade; builds secure, governance-first digital tools for pharmacy and medicines management, and TP Ready&trade; — registration assessment preparation for trainee pharmacists.">
 <meta name="theme-color" content="#1a2744">
 <link rel="canonical" href="https://home.edandg.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="ED&amp;G — Evolve Digital &amp; Governance">
+<meta property="og:title" content="ED&amp;G&trade; | Evolve Digital &amp; Governance">
 <meta property="og:description" content="Secure, governance-first digital tools for pharmacy and medicines management.">
 <meta property="og:url" content="https://home.edandg.com/">
 <meta property="og:type" content="website">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none';">
-<script>(function(){try{var m=localStorage.getItem('edg_mode');if(m)document.documentElement.setAttribute('data-color-mode',m);}catch(e){}})();</script>
+<script>(function(){var m=null;try{m=localStorage.getItem('edg_mode2');}catch(e){}document.documentElement.setAttribute('data-color-mode',m==='dark'?'dark':'light');})();</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<canvas id="world" class="world-gl" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="topbar">
@@ -26,7 +28,7 @@
   </a>
   <nav class="nav" aria-label="Main">
     <a href="#products">Products</a>
-    <a href="#tp-ready">TP Ready</a>
+    <a href="#tp-ready">TP Ready&trade;</a>
     <a href="#advanced-development">Development</a>
     <a href="#approach">How we work</a>
     <a href="#about">About</a>
@@ -38,6 +40,7 @@
 <main id="main">
   <!-- ======================= HERO ======================= -->
   <section class="hero" id="top">
+    <div class="hero-shade" aria-hidden="true"></div>
     <div class="bg-anim" aria-hidden="true">
       <div class="tri tri-a"></div><div class="tri tri-b"></div><div class="tri tri-c"></div>
       <div class="tri tri-d"></div><div class="tri tri-e"></div><div class="tri tri-f"></div>
@@ -58,10 +61,10 @@
     <div class="hero-inner">
       <span class="eyebrow">Pharmacy &middot; Medicines governance &middot; Education</span>
       <h1>Digital tools built by the people who <span class="hl">use them</span>.</h1>
-      <p class="lead">ED&amp;G builds practical systems for pharmacy and medicines management that put governance first. We work with each client to configure them around their own processes, roles and policies.</p>
+      <p class="lead">ED&amp;G&trade; builds practical systems for pharmacy and medicines management that put governance first. We work with each client to configure them around their own processes, roles and policies.</p>
       <div class="cta-row">
         <a class="btn primary" href="#contact">Start a conversation</a>
-        <a class="btn secondary" href="#tp-ready">Explore TP Ready</a>
+        <a class="btn secondary" href="#tp-ready">Explore TP Ready&trade;</a>
       </div>
     </div>
   </section>
@@ -73,53 +76,50 @@
       <h2>Proven systems, configured for you</h2>
       <p>Each product is a starting point. We work with you to configure workflows, roles and settings to your organisation's needs, with governance built in from day one.</p>
     </div>
-    <div class="grid">
-      <a class="tile navy reveal" href="#tp-ready">
+    <div class="grid products-grid">
+      <a class="tile featured reveal" href="#tp-ready">
         <span class="tags"><span class="tag new">New</span><span class="tag">Education</span></span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5 12 4l9.5 4.5L12 13z"/><path d="M6.5 10.5V16c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3v-5.5"/><path d="M21.5 8.5V14"/></svg>
-        <h3>TP Ready</h3>
-        <p>Registration assessment preparation for trainee pharmacists.</p>
+        <h3>TP Ready&trade;</h3>
+        <p>Registration assessment preparation for trainee pharmacists. The latest addition to the ED&amp;G&trade; family.</p>
+        <span class="more">Explore TP Ready&trade; &rarr;</span>
       </a>
       <div class="tile reveal">
         <span class="tag">Medicines supply</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5-9 4.5z"/><path d="M3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg>
-        <h3>Stock Control</h3>
+        <h3>StockFlow&trade;</h3>
         <p>Ward stock ordering and supply, configured to your sites.</p>
       </div>
       <div class="tile honey reveal">
         <span class="tag">Governance</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
-        <h3>FP10 Manager 2</h3>
-        <p>Accountable, auditable prescription form governance.</p>
+        <h3>FP10 Manager&trade;</h3>
+        <p>Accountable, auditable prescription form governance for every trust.</p>
       </div>
       <div class="tile green reveal">
         <span class="tag">Platform</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5"/><path d="M5 9v11h14V9"/><path d="M10 20v-6h4v6"/></svg>
-        <h3>Pharmacy Portal</h3>
-        <p>One secure home for your pharmacy team's apps and updates.</p>
+        <h3>Pharmacy Portal&trade;</h3>
+        <p>One secure home for your pharmacy team.</p>
+        <span class="modules"><span>Leave Manager&trade;</span><span>On-Call Rota&trade;</span><span>Huddle Board&trade;</span><span>Quick Links&trade;</span></span>
       </div>
       <div class="tile reveal">
-        <span class="tag">Workforce</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 3v3M16 3v3"/><path d="M8 14h3M13 14h3M8 17.5h3"/></svg>
-        <h3>Leave Manager</h3>
-        <p>Leave requests and approvals with a clear team view.</p>
-      </div>
-      <div class="tile honey reveal">
-        <span class="tag">Workforce</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.5A8.5 8.5 0 1 1 10.5 3.5a6.5 6.5 0 0 0 10 10z"/></svg>
-        <h3>On-Call Manager</h3>
-        <p>On-call rotas and cover, organised and visible.</p>
+        <span class="tag">Clinical</span>
+        <span class="tag soon">In development</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 21 7.5v9L12 21.5 3 16.5v-9z"/><path d="M12 2.5v19M3 7.5l18 9M21 7.5l-18 9"/></svg>
+        <h3>PRISM&trade;</h3>
+        <p>Medicines reconciliation support for emergency care.</p>
       </div>
       <div class="tile green reveal">
         <span class="tag">Dispensary</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v18l-2.5-1.5L12 21l-2.5-1.5L7 21z"/><path d="M10 8h4M10 12h4"/></svg>
-        <h3>Prescription Tracker</h3>
+        <h3>Prescription Tracker&trade;</h3>
         <p>Visibility of every prescription through the dispensary.</p>
       </div>
       <a class="tile navy reveal" href="#advanced-development">
         <span class="tag">Innovation</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4z"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></svg>
-        <h3>Advanced Development Programme</h3>
+        <h3>Advanced Development Programme&trade;</h3>
         <p>Safe, governed AI and bespoke development for clinical systems.</p>
       </a>
     </div>
@@ -130,13 +130,13 @@
     <div class="section">
       <div class="section-head reveal">
         <p class="kicker">Featured product</p>
-        <h2>TP Ready</h2>
-        <p>The latest addition to the ED&amp;G family. Preparation for the GPhC Common Registration Assessment, built by practising pharmacists.</p>
+        <h2>TP Ready&trade;</h2>
+        <p>The latest addition to the ED&amp;G&trade; family. Preparation for the GPhC Common Registration Assessment, built by practising pharmacists.</p>
       </div>
       <div class="feature reveal">
         <div>
           <h3>Walk in ready.</h3>
-          <p class="by">TP Ready by ED&amp;G</p>
+          <p class="by">TP Ready&trade; by ED&amp;G&trade;</p>
           <p>Everything a trainee pharmacist needs to prepare for the registration assessment, in one place, with progress you can see.</p>
           <ul>
             <li>Timed mock papers in the assessment format</li>
@@ -164,23 +164,30 @@
 
   <!-- ======================= ADVANCED DEVELOPMENT ======================= -->
   <section class="section" id="advanced-development">
-    <div class="section-head reveal">
-      <p class="kicker">Advanced Development Programme</p>
-      <h2>AI in clinical systems, done safely</h2>
-      <p>We work with clients to explore how artificial intelligence can support clinical and operational work in medicines management: summarising complex information, flagging risks earlier and reducing administrative load. Every development is scoped with the client and kept under clear clinical and information governance.</p>
-    </div>
-    <div class="grid">
-      <div class="tile honey reveal">
-        <h3>Assistive, not autonomous</h3>
-        <p>AI supports professional judgement and never replaces it. A clinician stays in control of every decision.</p>
+    <div class="adp">
+      <div>
+        <div class="section-head reveal">
+          <p class="kicker">Advanced Development Programme&trade;</p>
+          <h2>AI in clinical systems, done safely</h2>
+          <p>We work with clients to explore how artificial intelligence can support clinical and operational work in medicines management: summarising complex information, flagging risks earlier and reducing administrative load. Every development is scoped with the client and kept under clear clinical and information governance.</p>
+        </div>
+        <div class="adp-list">
+          <div class="tile honey reveal">
+            <h3>Assistive, not autonomous</h3>
+            <p>AI supports professional judgement and never replaces it. A clinician stays in control of every decision.</p>
+          </div>
+          <div class="tile green reveal">
+            <h3>Governed from the outset</h3>
+            <p>Clinical safety, data protection and transparency are designed in before anything reaches practice.</p>
+          </div>
+          <div class="tile reveal">
+            <h3>Built on real workflows</h3>
+            <p>Use cases come from the frontline and are tested with the teams who will use them.</p>
+          </div>
+        </div>
       </div>
-      <div class="tile green reveal">
-        <h3>Governed from the outset</h3>
-        <p>Clinical safety, data protection and transparency are designed in before anything reaches practice.</p>
-      </div>
-      <div class="tile reveal">
-        <h3>Built on real workflows</h3>
-        <p>Use cases come from the frontline and are tested with the teams who will use them.</p>
+      <div class="orb-panel reveal" id="orb">
+        <div class="orb-caption"><span>Assistive</span><span>Governed</span><span>Clinician-led</span></div>
       </div>
     </div>
   </section>
@@ -216,7 +223,7 @@
             <p class="kicker">About</p>
             <h2>Evolve Digital &amp; Governance</h2>
           </div>
-          <p>ED&amp;G was founded by a practising hospital pharmacist who kept meeting the same problems: paper processes, spreadsheets passed around by email, and systems that were never designed for the people using them.</p>
+          <p>ED&amp;G&trade; was founded by a practising hospital pharmacist who kept meeting the same problems: paper processes, spreadsheets passed around by email, and systems that were never designed for the people using them.</p>
           <p>We build focused tools that fix those problems properly — secure, auditable and pleasant to use — and we keep governance at the centre so that the people responsible for medicines can trust what they are using.</p>
         </div>
       </div>
@@ -244,7 +251,7 @@
     </div>
     <nav aria-label="Footer">
       <a href="#products">Products</a>
-      <a href="#tp-ready">TP Ready</a>
+      <a href="#tp-ready">TP Ready&trade;</a>
       <a href="privacy.html">Privacy</a>
       <a href="mailto:support@edandg.com">Contact</a>
     </nav>
@@ -252,5 +259,6 @@
   </div>
 </footer>
 <script src="site.js"></script>
+<script type="module" src="world.js"></script>
 </body>
 </html>

@@ -16,7 +16,7 @@
     btn.addEventListener("click", function () {
       var next = current() === "dark" ? "light" : "dark";
       root.setAttribute("data-color-mode", next);
-      try { localStorage.setItem("edg_mode", next); } catch (e) {}
+      try { localStorage.setItem("edg_mode2", next); } catch (e) {}
       label();
     });
   }

@@ -7,7 +7,7 @@
   --navy-light:#25365c;
   --teal:#0e7c86;
   --teal-light:#12a0ad;
-  --honey:#f5b400;
+  --honey:#4caf50;
   --honey-dark:#c98a00;
   --green:#4caf50;
   --heading-color:var(--navy);
@@ -145,9 +145,7 @@ img,svg{max-width:100%;}
 .light-beam{position:absolute;top:-20%;border-radius:2px;}
 @keyframes beamFall{0%{transform:translateY(-10%) scaleX(1);opacity:0;}15%{opacity:1;}85%{opacity:.6;}100%{transform:translateY(120vh) scaleX(1.4);opacity:0;}}
 @media (prefers-reduced-motion:reduce){.tri,.orb,.particle,.light-beam{animation:none !important;}.orb,.particle,.light-beam{display:none;}}
-:root[data-color-mode="dark"] .hero{background:var(--grey-bg);}
 :root[data-color-mode="dark"] .orb,:root[data-color-mode="dark"] .light-beam{display:none;}
-@media (prefers-color-scheme:dark){:root:not([data-color-mode="light"]) .hero{background:var(--grey-bg);}:root:not([data-color-mode="light"]) .orb{display:none;}}
 
 /* ---- ED&G lockup (from the sign-in page) ---- */
 .lockup{display:inline-block;text-align:left;}
@@ -278,3 +276,162 @@ a.tile{text-decoration:none;}
   .hero h1{font-size:clamp(34px,5vw,54px);margin-bottom:12px;}
   .eyebrow{margin-bottom:14px;}
 }
+
+/* =====================================================================
+   3D stage (three.js): dark hero, featured tile, AI orb panel
+   ===================================================================== */
+.hero{
+  background:radial-gradient(120% 90% at 75% 20%,#25365c 0%,#1a2744 45%,#0f1830 100%);
+  border-bottom:0;color:#fff;
+}
+.hero-gl{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;}
+.hero-shade{
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(90deg,rgba(15,24,48,.82) 0%,rgba(15,24,48,.5) 38%,rgba(15,24,48,0) 66%),
+             linear-gradient(180deg,rgba(15,24,48,.35) 0%,rgba(15,24,48,0) 30%);
+}
+.hero-3d .hero .bg-anim{display:none;}
+.hero h1{color:#fff;}
+.hero h1 .hl{
+  color:#3fd0d8;
+  background:linear-gradient(90deg,#3fd0d8,#4caf50 60%,#4caf50);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero p.lead{color:#c9d4f0;}
+.hero .eyebrow{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#7fe0e6;backdrop-filter:blur(6px);}
+.hero .btn.primary{background:var(--teal-light);box-shadow:0 8px 30px rgba(18,160,173,.35);}
+.hero .btn.primary:hover{background:#17b6c4;}
+.hero .btn.secondary{background:rgba(255,255,255,.04);color:#fff;border-color:rgba(255,255,255,.35);backdrop-filter:blur(6px);}
+.hero .btn.secondary:hover{border-color:#fff;}
+.hero .tri-a,.hero .tri-e{background:#3b5288;}
+@media (max-width:760px){
+  .hero-shade{background:linear-gradient(180deg,rgba(15,24,48,.75) 0%,rgba(15,24,48,.55) 55%,rgba(15,24,48,.05) 85%);}
+}
+
+/* featured product tile */
+@media (min-width:900px){ .products-grid .tile.featured{grid-column:span 2;} }
+.tile.featured{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#1a2744 0%,#25365c 60%,#0e7c86 140%);
+  border:1px solid #25365c;border-top:4px solid var(--honey);color:#fff;
+}
+.tile.featured::after{
+  content:"";position:absolute;right:-40px;bottom:-60px;width:220px;height:220px;opacity:.22;
+  background:conic-gradient(from 210deg,#12a0ad,#4caf50,#4caf50,#12a0ad);
+  clip-path:polygon(50% 0,100% 100%,0 100%);
+  animation:featSpin 18s linear infinite;
+}
+@keyframes featSpin{to{transform:rotate(360deg);}}
+@media (prefers-reduced-motion:reduce){.tile.featured::after{animation:none;}}
+.band .tile.featured,.tile.featured{background-color:#1a2744;}
+.tile.featured h3{color:#fff;font-size:22px;}
+.tile.featured p{color:#c9d4f0;max-width:44ch;}
+.tile.featured svg{color:#4caf50;}
+.tile.featured .tag{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#7fe0e6;}
+.tile.featured .tag.new{background:var(--honey);border-color:var(--honey);color:#1a2744;}
+.tile .more{margin-top:auto;font-weight:700;font-size:14px;color:var(--honey);}
+.tile .tag.soon{position:absolute;top:16px;right:16px;background:transparent;border-color:var(--green);color:var(--green);}
+.tile .modules{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;}
+.tile .modules span{font-size:11.5px;font-weight:600;color:var(--heading-color);background:var(--surface-alt);border:1px solid var(--border);border-radius:5px;padding:2px 8px;}
+
+/* AI section with the neural orb */
+.adp{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);align-items:center;}
+.adp .section-head{margin-bottom:22px;}
+.adp-list{display:grid;gap:12px;}
+.adp-list .tile{padding:16px 18px;}
+.orb-panel{
+  position:relative;aspect-ratio:1/1;border-radius:16px;overflow:hidden;
+  background:radial-gradient(circle at 50% 45%,#25365c 0%,#1a2744 52%,#0f1830 100%);
+  border-bottom:4px solid var(--honey);box-shadow:0 24px 60px rgba(15,24,48,.35);
+}
+.orb-panel canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
+.orb-panel:not(.live)::before{
+  content:"";position:absolute;inset:22%;border-radius:50%;
+  background:radial-gradient(circle,#12a0ad 0%,rgba(18,160,173,.25) 40%,transparent 70%);
+}
+.orb-caption{
+  position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;z-index:2;
+}
+.orb-caption span{
+  font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#cfe9ee;
+  background:rgba(15,24,48,.55);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:4px 10px;backdrop-filter:blur(6px);
+}
+@media (max-width:860px){.adp{grid-template-columns:1fr;}.orb-panel{max-width:520px;width:100%;margin:0 auto;}}
+
+/* =====================================================================
+   One continuous 3D world behind the page (world.js)
+   ===================================================================== */
+.world-gl{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;pointer-events:none;}
+html.world-3d body{background:#0f1830;}
+html.world-3d main,html.world-3d .footer{position:relative;z-index:1;}
+html.world-3d .hero{background:transparent;}
+html.world-3d .hero .bg-anim{display:none;}
+html.world-3d .band{background:transparent;border-color:transparent;}
+
+/* glass panels: in light mode they read as frosted white, in dark mode as frosted navy */
+:root{--glass:rgba(255,255,255,.9);--glass-alt:rgba(247,248,251,.88);}
+:root[data-color-mode="dark"]{--glass:rgba(27,33,46,.8);--glass-alt:rgba(35,42,58,.8);}
+@media (prefers-color-scheme:dark){:root:not([data-color-mode="light"]){--glass:rgba(27,33,46,.8);--glass-alt:rgba(35,42,58,.8);}}
+html.world-3d .tile,html.world-3d .band .tile,html.world-3d .contact-card{
+  background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+}
+html.world-3d .tile.featured{background:linear-gradient(135deg,rgba(26,39,68,.92) 0%,rgba(37,54,92,.9) 60%,rgba(14,124,134,.9) 140%);}
+html.world-3d .principle{
+  background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:12px;
+}
+html.world-3d .principles{gap:0 16px;}
+
+/* text that sits straight on the 3D world is always light */
+html.world-3d .section-head h2,html.world-3d .about h2{color:#fff;}
+html.world-3d .section-head p,html.world-3d .about p{color:#c9d4f0;}
+html.world-3d .section-head .kicker{color:#3fd0d8;}
+html.world-3d .section-head,html.world-3d .about > div:last-child{text-shadow:0 2px 18px rgba(15,24,48,.9);}
+html.world-3d .about .lockup .mark,html.world-3d .about .lockup .name{color:#fff;}
+html.world-3d .about .rule span:nth-child(1){background:#fff;}
+
+/* the AI panel becomes a window onto the world: the orb floats behind it */
+html.world-3d .orb-panel{background:transparent;box-shadow:none;border:1px solid rgba(63,208,216,.25);border-bottom:4px solid var(--honey);}
+html.world-3d .orb-panel::before{display:none;}
+
+/* more breathing room so the flight between stations is felt */
+html.world-3d .section{padding-top:clamp(80px,12vw,160px);padding-bottom:clamp(80px,12vw,160px);}
+
+/* =====================================================================
+   Clean studio theme: white, blue and green from the ED&G logo
+   ===================================================================== */
+:root{--honey:#4caf50;--honey-dark:#3a8d3e;}
+html.world-3d body{background:#eef3f8;}
+.topbar{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#1a2744;border-bottom:0;box-shadow:0 1px 0 rgba(26,39,68,.08);}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:linear-gradient(90deg,#1a2744 0 33.3%,#12a0ad 33.3% 66.6%,#4caf50 66.6%);}
+.brand{color:#1a2744;}
+.brand small{color:#5b6475;}
+.nav a{color:#1a2744;}
+.nav a:hover,.nav a.active{background:#12a0ad;color:#fff;}
+.mode-btn{color:#1a2744;border-color:#c9d1de;}
+.mode-btn:hover{color:#fff;}
+
+html.world-3d .hero{color:#1a2744;}
+.hero-shade{background:linear-gradient(90deg,rgba(238,243,248,.92) 0%,rgba(238,243,248,.6) 38%,rgba(238,243,248,0) 66%);}
+@media (max-width:760px){.hero-shade{background:linear-gradient(180deg,rgba(238,243,248,.9) 0%,rgba(238,243,248,.7) 55%,rgba(238,243,248,.1) 85%);}}
+.hero h1{color:#1a2744;}
+.hero h1 .hl{background:linear-gradient(90deg,#12a0ad,#4caf50);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.hero p.lead{color:#46526a;}
+.hero .eyebrow{background:rgba(255,255,255,.75);border-color:#d6dee8;color:#0e7c86;}
+.hero .btn.primary{background:#12a0ad;box-shadow:0 10px 30px rgba(18,160,173,.25);}
+.hero .btn.secondary{background:rgba(255,255,255,.8);color:#1a2744;border-color:#c9d1de;}
+.hero .btn.secondary:hover{border-color:#1a2744;}
+
+html.world-3d .section-head h2,html.world-3d .about h2{color:#1a2744;}
+html.world-3d .section-head p,html.world-3d .about p{color:#46526a;}
+html.world-3d .section-head .kicker{color:#0e7c86;}
+html.world-3d .section-head,html.world-3d .about > div:last-child{text-shadow:0 1px 14px rgba(255,255,255,.95);}
+html.world-3d .about .lockup .mark,html.world-3d .about .lockup .name{color:#1a2744;}
+html.world-3d .about .rule span:nth-child(1){background:#1a2744;}
+:root:not([data-color-mode="dark"]){--glass:rgba(255,255,255,.8);--glass-alt:rgba(247,249,252,.8);}
+html.world-3d .tile,html.world-3d .contact-card,html.world-3d .principle{box-shadow:0 10px 30px rgba(26,39,68,.08),inset 0 1px 0 rgba(255,255,255,.9);}
+.tile.featured::after{background:conic-gradient(from 210deg,#12a0ad,#4caf50,#ffffff,#12a0ad);}
+.tile.featured .tag.new{color:#fff;}
+html.world-3d .orb-panel{border:1px solid rgba(26,39,68,.12);background:rgba(255,255,255,.25);}
+.orb-caption span{background:rgba(255,255,255,.8);color:#1a2744;border-color:#d6dee8;}
+
